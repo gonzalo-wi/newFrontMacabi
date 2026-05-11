@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-slate-50 antialiased">
-    <AppHeader />
+  <div :class="['antialiased', $route.path.startsWith('/admin') ? '' : 'min-h-screen bg-slate-50']">
+    <AppHeader v-if="$route.name !== 'login' && !$route.path.startsWith('/admin')" />
     <main>
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
@@ -8,7 +8,7 @@
         </transition>
       </router-view>
     </main>
-    <AppToast />
+    <AppToast v-if="$route.name !== 'login'" />
   </div>
 </template>
 
